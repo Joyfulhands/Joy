@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crafts of Joy - About</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Roboto',sans-serif;transition:background 0.5s,color 0.5s;}
+body.light{background:#fff;color:#222;}
+body.dark{background:#111;color:#f0f0f0;}
+
+/* NAVBAR */
+nav{display:flex;justify-content:center;gap:25px;padding:15px 0;position:sticky;top:0;background:rgba(255,255,255,0.9);z-index:1000;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+body.dark nav{background:rgba(20,20,20,0.9);}
+nav a{text-decoration:none;padding:8px 15px;border-radius:8px;font-weight:bold;color:#222;transition:0.3s;}
+body.dark nav a{color:#f0f0f0;}
+nav a:hover{background:#ff6600;color:#fff;}
+#modeToggle{position:fixed;top:15px;right:20px;padding:10px 15px;border:none;border-radius:8px;cursor:pointer;background:#ff6600;color:white;font-weight:bold;z-index:1001;}
+
+/* HERO */
+.hero{position:relative;height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;}
+.hero h1{font-size:3em;text-shadow:2px 2px 10px rgba(0,0,0,0.6);animation: floatText 6s ease-in-out infinite;margin-bottom:15px;opacity:0;animation:fadeIn 2s forwards;}
+.hero p{font-size:1.3em;text-shadow:1px 1px 6px rgba(0,0,0,0.5);opacity:0;animation:fadeIn 3s forwards;animation-delay:0.5s;}
+
+/* CTA BUTTON */
+.cta{display:inline-block;margin-top:20px;padding:15px 30px;background:#ff6600;color:white;font-weight:bold;border-radius:10px;text-decoration:none;transition:0.3s;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+.cta:hover{background:#e65c00;transform:translateY(-3px);}
+
+/* ANIMATED BACKGROUND */
+.hero::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#a18cd1,#fbc2eb);background-size:400% 400%;animation: gradient 20s ease infinite;z-index:-2;}
+@keyframes gradient{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+/* PARTICLES */
+#particles{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;}
+
+/* MAIN CONTENT */
+section{padding:50px 20px;max-width:1000px;margin:50px auto;border-radius:20px;background:rgba(255,255,255,0.95);box-shadow:0 8px 20px rgba(0,0,0,0.1);}
+body.dark section{background:rgba(30,30,30,0.85);}
+h2{font-size:2em;margin-bottom:20px;color:#ff6600;opacity:0;transform:translateY(20px);transition:all 1s;}
+h3{font-size:1.3em;margin-bottom:15px;color:#222;}
+body.dark h3{color:#f0f0f0;}
+p{margin-bottom:20px;line-height:1.6em;font-size:1.1em;opacity:0;transform:translateY(20px);transition:all 1s;}
+
+/* CARD STYLE SECTIONS */
+.card{background:rgba(255,102,0,0.1);padding:25px;margin-bottom:30px;border-radius:15px;box-shadow:0 6px 15px rgba(0,0,0,0.1);}
+body.dark .card{background:rgba(255,102,0,0.15);}
+.card h3{margin-bottom:15px;color:#ff6600;}
+
+/* CTA BOX */
+.cta-box{background:#ff66002b;padding:30px;margin-top:30px;border-radius:20px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+body.dark .cta-box{background:rgba(255,102,0,0.15);}
+
+/* COUNTERS */
+.counters{display:flex;justify-content:space-around;gap:15px;flex-wrap:wrap;margin-top:30px;}
+.counter{font-size:2em;font-weight:bold;color:#ff6600;text-align:center;}
+.counter-label{font-size:1em;color:#222;text-align:center;}
+body.dark .counter-label{color:#f0f0f0;}
+
+/* FOOTER */
+footer{background:#222;color:white;text-align:center;padding:20px;margin-top:40px;border-top:3px solid #ff6600;}
+footer a{color:#ff6600;text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+
+/* ANIMATIONS */
+@keyframes floatText{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:768px){.hero h1{font-size:2.2em;}.hero p{font-size:1.1em;}nav{flex-wrap:wrap;gap:15px;}}
+</style>
+</head>
+<body class="light">
+
+<!-- NAVBAR -->
+<button id="modeToggle">Dark Mode</button>
+<nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="programs.html">Programs</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="donate.html">Donate</a>
+    <a href="join.html">Join Us</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <canvas id="particles"></canvas>
+    <div>
+        <h1>About Crafts of Joy</h1>
+        <p>Creating happiness, support, and care for children in need across Addis Ababa.</p>
+        <a href="https://www.instagram.com/joyfulhandsAA/" class="cta" target="_blank" rel="noopener noreferrer">Join Us</a>
+    </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<section>
+    <div class="card">
+        <h3>Our Mission</h3>
+        <p>We bring joy to children through handmade crafts, providing happiness in hospitals, support for street children, and a safe space to express feelings and emotions. Every child deserves to smile and feel loved.</p>
+    </div>
+
+    <div class="card">
+        <h3>Our Vision</h3>
+        <p>We envision a community where creativity, happiness, and emotional support are accessible to every child. Our goal is to nurture self-expression, confidence, and positivity in young lives.</p>
+    </div>
+
+    <div class="card">
+        <h3>Our Story</h3>
+        <p>Starting with simple handmade crafts for hospital children, Crafts of Joy has expanded to help street and orphaned children. Volunteers help craft, deliver, and mentor, spreading care and love across the city.</p>
+    </div>
+
+    <div class="cta-box">
+        <h3>Get Involved</h3>
+        <p>Join us through Instagram or email. Your contribution, no matter how small, can change a child’s life.</p>
+        <a href="https://www.instagram.com/joyfulhandsAA/" class="cta" target="_blank" rel="noopener noreferrer">Join Us on Instagram</a>
+        <p style="margin-top:15px;">Contact: <a href="mailto:joyfulhandsaa@gmail.com">joyfulhandsaa@gmail.com</a></p>
+    </div>
+
+    <!-- Counters -->
+    <div class="counters">
+        <div>
+            <div class="counter" id="crafts">0</div>
+            <div class="counter-label">Crafts Delivered</div>
+        </div>
+        <div>
+            <div class="counter" id="children">0</div>
+            <div class="counter-label">Children Helped</div>
+        </div>
+        <div>
+            <div class="counter" id="volunteers">0</div>
+            <div class="counter-label">Volunteers</div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    &copy; 2025 Crafts of Joy | Email: <a href="mailto:joyfulhandsaa@gmail.com">joyfulhandsaa@gmail.com</a> | Instagram: <a href="https://www.instagram.com/joyfulhandsAA/" target="_blank" rel="noopener noreferrer">@joyfulhandsAA</a>
+</footer>
+
+<!-- PARTICLES & SCRIPT -->
+<script>
+// Dark/Light toggle
+const modeToggle = document.getElementById('modeToggle');
+modeToggle.addEventListener('click', ()=>{
+    if(document.body.classList.contains('light')){
+        document.body.classList.replace('light','dark');
+        modeToggle.textContent='Light Mode';
+    }else{
+        document.body.classList.replace('dark','light');
+        modeToggle.textContent='Dark Mode';
+    }
+});
+
+// Floating shapes particles
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let w,h;
+function resize(){ w=canvas.width=window.innerWidth; h=canvas.height=window.innerHeight; }
+window.addEventListener('resize',resize);
+resize();
+const shapes=['★','♥','✂','✏','⬤','▲','■'];
+class Particle{
+    constructor(){this.x=Math.random()*w; this.y=Math.random()*h; this.size=Math.random()*20+10;
+    this.shape=shapes[Math.floor(Math.random()*shapes.length)];
+    this.speedX=(Math.random()-0.5)*0.5; this.speedY=(Math.random()-0.5)*0.5;
+    this.color=`hsla(${Math.random()*360},70%,60%,0.8)`;}
+    move(){this.x+=this.speedX; this.y+=this.speedY; if(this.x<0||this.x>w)this.speedX*=-1;if(this.y<0||this.y>h)this.speedY*=-1;}
+    draw(){ctx.font=`${this.size}px Arial`; ctx.fillStyle=this.color; ctx.fillText(this.shape,this.x,this.y);}
+}
+let particlesArr=[];
+for(let i=0;i<100;i++) particlesArr.push(new Particle());
+function animate(){ctx.clearRect(0,0,w,h);particlesArr.forEach(p=>{p.move();p.draw();}); requestAnimationFrame(animate);}
+animate();
+
+// Scroll animation for sections
+const sections = document.querySelectorAll('section, .card, p, h2');
+window.addEventListener('scroll', () => {
+    const scrollPos = window.scrollY + window.innerHeight - 100;
+    sections.forEach(el => {
+        if(el.offsetTop < scrollPos){
+            el.classList.add('visible');
+        }
+    });
+});
+
+// Animated counters
+function animateCounter(id, target){
+    let count=0;
+    const speed = Math.ceil(target / 200);
+    const el = document.getElementById(id);
+    const interval = setInterval(()=>{
+        count+=speed;
+        if(count>=target){count=target; clearInterval(interval);}
+        el.textContent=count;
+    },10);
+}
+animateCounter('crafts', 250); // placeholder number
+animateCounter('children', 180); // placeholder number
+animateCounter('volunteers', 35); // placeholder number
+</script>
+
+</body>
+</html>

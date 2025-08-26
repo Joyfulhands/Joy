@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crafts of Joy - Home</title>
+<style>
+/* === RESET & BASIC === */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Arial', sans-serif; transition: background 0.5s, color 0.5s;}
+body.light{background:#ffffff;color:#222;}
+body.dark{background:#111;color:#f0f0f0;}
+
+/* === NAVBAR === */
+nav{display:flex;justify-content:center;gap:25px;padding:15px 0;position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.85);}
+body.dark nav{background:rgba(30,30,30,0.9);}
+nav a{text-decoration:none;padding:5px 12px;border-radius:8px;font-weight:bold;color:#222;}
+body.dark nav a{color:#f0f0f0;}
+nav a:hover{background:#ff6600;color:white;transition:0.3s;}
+#modeToggle{position:fixed;top:15px;right:20px;padding:10px 15px;border:none;border-radius:8px;cursor:pointer;background:#ff6600;color:white;font-weight:bold;z-index:1001;}
+
+/* === HERO === */
+.hero{position:relative;height:70vh;display:flex;justify-content:center;align-items:center;text-align:center;overflow:hidden;}
+.hero h1{font-size:3em;margin-bottom:15px;text-shadow:2px 2px 10px rgba(0,0,0,0.7);animation: floatText 6s ease-in-out infinite;}
+.hero p{font-size:1.5em;text-shadow:1px 1px 6px rgba(0,0,0,0.6);animation: floatText 8s ease-in-out infinite;}
+.cta{display:inline-block;margin-top:20px;padding:15px 30px;background:#ff6600;color:white;font-weight:bold;border-radius:10px;transition:0.3s;text-decoration:none;}
+.cta:hover{background:#e65c00;}
+@keyframes floatText{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* === ANIMATED BACKGROUND (always visible) === */
+.hero::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#a18cd1,#fbc2eb);background-size:400% 400%;animation: gradient 20s ease infinite;z-index:-2;}
+@keyframes gradient{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+/* === PARTICLES === */
+#particles{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;}
+
+/* === MAIN SECTION === */
+section{padding:50px 20px;max-width:1000px;margin:50px auto;border-radius:20px;background:rgba(255,255,255,0.95);}
+body.dark section{background:rgba(30,30,30,0.85);}
+h2{font-size:2em;margin-bottom:20px;color:#ff6600;}
+p{margin-bottom:15px;line-height:1.6em;}
+
+/* === COUNTERS === */
+.counter-container{display:flex;justify-content:space-around;margin-top:30px;flex-wrap:wrap;}
+.counter{font-size:2em;font-weight:bold;color:#ff6600;margin:20px;text-align:center;}
+.counter-label{font-size:1em;font-weight:normal;color:#222;}
+
+/* === FOOTER === */
+footer{background:#222;color:white;text-align:center;padding:20px;margin-top:40px;border-top:3px solid #ff6600;}
+footer a{color:#ff6600;text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+
+/* === RESPONSIVE === */
+@media(max-width:768px){.hero h1{font-size:2.2em;}.hero p{font-size:1.2em;}nav{flex-wrap:wrap;gap:15px;}}
+</style>
+</head>
+<body class="light">
+
+<!-- NAVBAR -->
+<button id="modeToggle">Dark Mode</button>
+<nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="programs.html">Programs</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="donate.html">Donate</a>
+    <a href="join.html">Join Us</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <canvas id="particles"></canvas>
+    <div>
+        <h1>Bringing Joy & Support to Children</h1>
+        <p>Handmade crafts for hospital children, support for street and orphaned kids, and a space to connect and share feelings.</p>
+        <a href="https://www.instagram.com/joyfulhandsAA/" class="cta" target="_blank" rel="noopener noreferrer">Join Us</a>
+    </div>
+</section>
+
+<!-- MAIN SECTION -->
+<section>
+    <h2>About Our Mission</h2>
+    <p>At Crafts of Joy, we are passionate about bringing happiness to children across Addis Ababa. From hospital rooms to the streets, we create handmade crafts designed to spark creativity and joy. Each craft is made with love, care, and the belief that every child deserves a smile.</p>
+    <p>We also provide a safe space for children and young people to share their feelings, talk with someone who cares, and receive support. Whether through our crafts, donations, or volunteering, everyone can join in making a difference. Your small action can create a big impact in a child's life.</p>
+
+    <!-- Impact Counters -->
+    <div class="counter-container">
+        <div class="counter"><span id="crafts">0</span>+</div>
+        <div class="counter"><span id="children">0</span>+</div>
+        <div class="counter"><span id="volunteers">0</span>+</div>
+    </div>
+    <div class="counter-container">
+        <div class="counter-label">Crafts Delivered</div>
+        <div class="counter-label">Children Helped</div>
+        <div class="counter-label">Volunteers</div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    &copy; 2025 Crafts of Joy | Email: <a href="mailto:joyfulhandsaa@gmail.com">joyfulhandsaa@gmail.com</a> | Instagram: <a href="https://www.instagram.com/joyfulhandsAA/" target="_blank" rel="noopener noreferrer">@joyfulhandsAA</a>
+</footer>
+
+<!-- PARTICLES & SCRIPT -->
+<script>
+// Dark/Light toggle
+const modeToggle = document.getElementById('modeToggle');
+modeToggle.addEventListener('click', ()=>{
+    if(document.body.classList.contains('light')){
+        document.body.classList.replace('light','dark');
+        modeToggle.textContent='Light Mode';
+    }else{
+        document.body.classList.replace('dark','light');
+        modeToggle.textContent='Dark Mode';
+    }
+});
+
+// Floating shapes particles
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let w,h;
+function resize(){ w=canvas.width=window.innerWidth; h=canvas.height=window.innerHeight; }
+window.addEventListener('resize',resize);
+resize();
+const shapes=['★','♥','✂','✏','⬤','▲','■'];
+class Particle{
+    constructor(){this.x=Math.random()*w; this.y=Math.random()*h; this.size=Math.random()*20+10;
+    this.shape=shapes[Math.floor(Math.random()*shapes.length)];
+    this.speedX=(Math.random()-0.5)*0.5; this.speedY=(Math.random()-0.5)*0.5;
+    this.color=`hsla(${Math.random()*360},70%,60%,0.8)`;}
+    move(){this.x+=this.speedX; this.y+=this.speedY; if(this.x<0||this.x>w)this.speedX*=-1;if(this.y<0||this.y>h)this.speedY*=-1;}
+    draw(){ctx.font=`${this.size}px Arial`; ctx.fillStyle=this.color; ctx.fillText(this.shape,this.x,this.y);}
+}
+let particlesArr=[];
+for(let i=0;i<80;i++) particlesArr.push(new Particle());
+function animate(){ctx.clearRect(0,0,w,h);particlesArr.forEach(p=>{p.move();p.draw();}); requestAnimationFrame(animate);}
+animate();
+
+// Impact Counters Animation (ready for future dynamic update)
+const counters = {crafts:0, children:0, volunteers:0};
+function animateCounters(){ for(let key in counters){let el=document.getElementById(key); let value=parseInt(el.textContent); if(value<100){el.textContent=value+1;} } requestAnimationFrame(animateCounters);}
+animateCounters();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crafts of Joy - Donate</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Roboto',sans-serif;transition:background 0.5s,color 0.5s;}
+body.light{background:#fff;color:#222;}
+body.dark{background:#111;color:#f0f0f0;}
+
+/* NAVBAR */
+nav{display:flex;justify-content:center;gap:25px;padding:15px 0;position:sticky;top:0;background:rgba(255,255,255,0.9);z-index:1000;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+body.dark nav{background:rgba(20,20,20,0.9);}
+nav a{text-decoration:none;padding:8px 15px;border-radius:8px;font-weight:bold;color:#222;transition:0.3s;}
+body.dark nav a{color:#f0f0f0;}
+nav a:hover{background:#ff6600;color:#fff;}
+#modeToggle{position:fixed;top:15px;right:20px;padding:10px 15px;border:none;border-radius:8px;cursor:pointer;background:#ff6600;color:white;font-weight:bold;z-index:1001;}
+
+/* HERO */
+.hero{position:relative;height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;}
+.hero h1{font-size:3em;text-shadow:2px 2px 10px rgba(0,0,0,0.6);margin-bottom:15px;opacity:0;animation:fadeIn 2s forwards;}
+.hero p{font-size:1.3em;text-shadow:1px 1px 6px rgba(0,0,0,0.5);opacity:0;animation:fadeIn 3s forwards;animation-delay:0.5s;}
+
+/* CTA BUTTON */
+.cta{display:inline-block;margin-top:20px;padding:15px 30px;background:#ff6600;color:white;font-weight:bold;border-radius:10px;text-decoration:none;transition:0.3s;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+.cta:hover{background:#e65c00;transform:translateY(-3px);}
+
+/* ANIMATED BACKGROUND */
+.hero::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#a18cd1,#fbc2eb);background-size:400% 400%;animation: gradient 20s ease infinite;z-index:-2;}
+@keyframes gradient{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+/* PARTICLES */
+#particles{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;}
+
+/* MAIN CONTENT */
+section{padding:50px 20px;max-width:1000px;margin:50px auto;border-radius:20px;background:rgba(255,255,255,0.95);box-shadow:0 8px 20px rgba(0,0,0,0.1);}
+body.dark section{background:rgba(30,30,30,0.85);}
+h2{font-size:2em;margin-bottom:20px;color:#ff6600;opacity:0;transform:translateY(20px);transition:all 1s;}
+h3{font-size:1.3em;margin-bottom:15px;color:#222;}
+body.dark h3{color:#f0f0f0;}
+p{margin-bottom:20px;line-height:1.6em;font-size:1.1em;opacity:0;transform:translateY(20px);transition:all 1s;}
+
+/* CARD STYLE DONATION */
+.card{background:rgba(255,102,0,0.1);padding:25px;margin-bottom:30px;border-radius:15px;box-shadow:0 6px 15px rgba(0,0,0,0.1);}
+body.dark .card{background:rgba(255,102,0,0.15);}
+.card h3{margin-bottom:15px;color:#ff6600;}
+
+/* FORM */
+form{display:flex;flex-direction:column;gap:15px;margin-top:30px;}
+input,textarea,select{padding:12px;border-radius:8px;border:1px solid #ccc;font-size:1em;}
+body.dark input, body.dark textarea, body.dark select{background:#222;color:#f0f0f0;border:1px solid #555;}
+button.submit{padding:15px;background:#ff6600;color:white;font-weight:bold;border:none;border-radius:10px;cursor:pointer;transition:0.3s;}
+button.submit:hover{background:#e65c00;transform:translateY(-3px);}
+
+/* CTA BOX */
+.cta-box{background:#ff66002b;padding:30px;margin-top:30px;border-radius:20px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+body.dark .cta-box{background:rgba(255,102,0,0.15);}
+
+/* FOOTER */
+footer{background:#222;color:white;text-align:center;padding:20px;margin-top:40px;border-top:3px solid #ff6600;}
+footer a{color:#ff6600;text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:768px){.hero h1{font-size:2.2em;}.hero p{font-size:1.1em;}nav{flex-wrap:wrap;gap:15px;}}
+</style>
+</head>
+<body class="light">
+
+<!-- NAVBAR -->
+<button id="modeToggle">Dark Mode</button>
+<nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="programs.html">Programs</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="donate.html">Donate</a>
+    <a href="join.html">Join Us</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <canvas id="particles"></canvas>
+    <div>
+        <h1>Support Crafts of Joy</h1>
+        <p>Your donation helps bring happiness and care to children in need.</p>
+    </div>
+</section>
+
+<!-- DONATION OPTIONS -->
+<section>
+    <div class="card">
+        <h3>One-Time Donation</h3>
+        <p>Make a single contribution to help us provide crafts and support to children instantly.</p>
+    </div>
+
+    <div class="card">
+        <h3>Monthly Support</h3>
+        <p>Join our monthly program to continuously bring joy and support to children throughout the year.</p>
+    </div>
+
+    <div class="card">
+        <h3>In-Kind Donations</h3>
+        <p>Donate handmade crafts, art supplies, or other essentials to directly impact children’s happiness.</p>
+    </div>
+
+    <!-- Donation Form -->
+    <div class="card">
+        <h3>Send Your Support</h3>
+        <form action="mailto:joyfulhandsaa@gmail.com" method="post" enctype="text/plain">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <select name="donationType" required>
+                <option value="">Select Donation Type</option>
+                <option value="one-time">One-Time Donation</option>
+                <option value="monthly">Monthly Support</option>
+                <option value="in-kind">In-Kind Donation</option>
+            </select>
+            <textarea name="message" rows="4" placeholder="Your Message or Donation Details"></textarea>
+            <button type="submit" class="submit">Send Donation</button>
+        </form>
+    </div>
+
+    <!-- CTA BOX -->
+    <div class="cta-box">
+        <h3>Join Us</h3>
+        <p>Follow us on Instagram or contact us via email for more ways to help children in need.</p>
+        <a href="https://www.instagram.com/joyfulhandsAA/" class="cta" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <p style="margin-top:15px;">Email: <a href="mailto:joyfulhandsaa@gmail.com">joyfulhandsaa@gmail.com</a></p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    &copy; 2025 Crafts of Joy | Email: <a href="mailto:joyfulhandsaa@gmail.com">joyfulhandsaa@gmail.com</a> | Instagram: <a href="https://www.instagram.com/joyfulhandsAA/" target="_blank" rel="noopener noreferrer">@joyfulhandsAA</a>
+</footer>
+
+<!-- PARTICLES & SCRIPT -->
+<script>
+// Dark/Light toggle
+const modeToggle = document.getElementById('modeToggle');
+modeToggle.addEventListener('click', ()=>{
+    if(document.body.classList.contains('light')){
+        document.body.classList.replace('light','dark');
+        modeToggle.textContent='Light Mode';
+    }else{
+        document.body.classList.replace('dark','light');
+        modeToggle.textContent='Dark Mode';
+    }
+});
+
+// Floating shapes particles
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let w,h;
+function resize(){ 
+    w = canvas.width = window.innerWidth; 
+    h = canvas.height = window.innerHeight; 
+}
+window.addEventListener('resize', resize);
+resize();
+
+const shapes = ['★','♥','✂','✏','⬤','▲','■'];
+class Particle {
+    constructor() {
+        this.x = Math.random() * w;
+        this.y = Math.random() * h;
+        this.size = Math.random() * 20 + 10;
+        this.shape = shapes[Math.floor(Math.random() * shapes.length)];
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+        this.color = `hsla(${Math.random() * 360},70%,60%,0.8)`;
+    }
+    move() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if(this.x < 0 || this.x > w) this.speedX *= -1;
+        if(this.y < 0 || this.y > h) this.speedY *= -1;
+    }
+    draw() {
+        ctx.font = `${this.size}px Arial`;
+        ctx.fillStyle = this.color;
+        ctx.fillText(this.shape, this.x, this.y);
+    }
+}
+
+let particlesArr = [];
+for(let i = 0; i < 100; i++) particlesArr.push(new Particle());
+
+function animate(){
+    ctx.clearRect(0, 0, w, h);
+    particlesArr.forEach(p => { p.move(); p.draw(); });
+    requestAnimationFrame(animate);
+}
+animate();
+
+// Scroll animations
+const sections = document.querySelectorAll('section, .card, p, h2, h3');
+window.addEventListener('scroll', () => {
+    const scrollPos = window.scrollY + window.innerHeight - 100;
+    sections.forEach(el => {
+        if(el.offsetTop < scrollPos){
+            el.classList.add('visible');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
